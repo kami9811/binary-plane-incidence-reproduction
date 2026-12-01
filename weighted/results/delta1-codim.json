@@ -1,0 +1,20 @@
+{
+  "delta": 1,
+  "codim2_eager": false,
+  "codim2_lazy": true,
+  "input_sha256": "16456a71f4c60857917bd25bb3effb3b71e95f9e00bee5f3d36ba532e12a6787",
+  "input_types_by_rank": {
+    "1": 0,
+    "2": 0,
+    "3": 1
+  },
+  "totals": {
+    "SKIPPED": 1
+  },
+  "initial_totals": {
+    "SKIPPED": 1
+  },
+  "cuts": 0,
+  "witnesses": [],
+  "seconds": 0.0
+}

@@ -1,0 +1,8 @@
+delta1-codim.jsonl: verified all 1 terminal outcomes
+delta2-codim.jsonl: verified all 4 terminal outcomes
+delta3-codim.jsonl: verified all 35 terminal outcomes
+delta4-complete.jsonl: verified all 692 terminal outcomes
+delta5-rank7.jsonl: verified all 46490 terminal outcomes
+Negative control rejected: missing
+Negative control rejected: duplicate
+Negative control rejected: unknown

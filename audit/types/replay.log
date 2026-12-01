@@ -1,0 +1,29 @@
+2026-12-01 JST
+macOS 27.0.1 arm64, Apple clang 21.0.0, Python 3.9.6, nauty 2.9.1 with TLS
+python3 audit/types/replay.py --nauty /private/tmp/nauty2_9_1 --workers 3 --directory /private/tmp/qfano-point-types-replay
+point_types.cpp SHA256 2bedf6de1add0c803ce560491a1712d7d7c9b92558e994c003df2feabc4363d3
+replay.py SHA256 2c8aa96c318bcbb8c13863aa4bcf810c81401477607438530e45df3e7675bf92
+
+scratch /private/tmp/qfano-point-types-replay
+rank 1: retained_lifts=5 prefix_classes=5 terminal_types=0 heavy=0 seconds=0.000290292
+rank 2: retained_lifts=28 prefix_classes=28 terminal_types=0 heavy=0 seconds=0.000271333
+rank 3: retained_lifts=301 prefix_classes=218 terminal_types=1 heavy=1 seconds=0.000798792
+rank 4: retained_lifts=6154 prefix_classes=2213 terminal_types=14 heavy=14 seconds=0.017206
+rank 5: retained_lifts=117573 prefix_classes=27023 terminal_types=477 heavy=473 seconds=1.0848
+rank 6: retained_lifts=577549 prefix_classes=153413 terminal_types=9998 heavy=8403 seconds=21.6965
+rank 7: retained_lifts=108269 prefix_classes=36000 terminal_types=36000 heavy=19024 seconds=17.901
+archive_sha256 3404c588b7c05df225b206f60b685a6a5dca87e9c6551cec8cf1ed667c047427
+rank 1: generated=0 archived=0 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=0
+rank 2: generated=0 archived=0 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=0
+rank 3: generated=1 archived=1 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=1
+rank 4: generated=14 archived=14 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=14
+rank 5: generated=477 archived=477 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=473
+rank 6: generated=9998 archived=9998 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=8403
+rank 7: generated=36000 archived=36000 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=19024
+PASS terminal_types=46490 heavy=27915
+build_and_generation_seconds=44.729 end_to_end_seconds=69.938
+
+Rank-four comparator controls
+Invertible coordinate shear accepted with zero differences.
+An equivalent added representative was detected as an archive duplicate.
+An omitted archive class was detected as a class present only in the fresh run.

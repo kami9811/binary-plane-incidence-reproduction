@@ -1,0 +1,71 @@
+{
+  "final_by_rank": {
+    "3": {
+      "INFEASIBLE": 1
+    },
+    "4": {
+      "INFEASIBLE": 14
+    },
+    "5": {
+      "INFEASIBLE": 473,
+      "SKIPPED": 4
+    },
+    "6": {
+      "INFEASIBLE": 8403,
+      "SKIPPED": 1595
+    },
+    "7": {
+      "INFEASIBLE": 19024,
+      "SKIPPED": 16976
+    }
+  },
+  "initial_by_rank": {
+    "3": {
+      "INFEASIBLE": 1
+    },
+    "4": {
+      "OPTIMAL": 9,
+      "INFEASIBLE": 5
+    },
+    "5": {
+      "INFEASIBLE": 438,
+      "OPTIMAL": 35,
+      "SKIPPED": 4
+    },
+    "6": {
+      "INFEASIBLE": 8388,
+      "SKIPPED": 1595,
+      "OPTIMAL": 15
+    },
+    "7": {
+      "INFEASIBLE": 19021,
+      "SKIPPED": 16976,
+      "OPTIMAL": 3
+    }
+  },
+  "delta": 5,
+  "codim2_eager": false,
+  "codim2_lazy": true,
+  "input_sha256": "3404c588b7c05df225b206f60b685a6a5dca87e9c6551cec8cf1ed667c047427",
+  "input_types_by_rank": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 14,
+    "5": 477,
+    "6": 9998,
+    "7": 36000
+  },
+  "totals": {
+    "INFEASIBLE": 27915,
+    "SKIPPED": 18575
+  },
+  "initial_totals": {
+    "INFEASIBLE": 27853,
+    "OPTIMAL": 62,
+    "SKIPPED": 18575
+  },
+  "cuts": 7599,
+  "witnesses": [],
+  "seconds": 198.566
+}

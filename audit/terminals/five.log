@@ -1,0 +1,5 @@
+New independent representatives SHA-256 95a01ee8dac21b7d04058e6ef4cfc5f76d9f06f95810270b03dd569aa81e0366
+Run leave/leave_no_plane.py on these representatives with three workers.
+COMPLETE 46490 Counter({False: 46490}) nodes 21882 largest 75
+Run weighted/all_weighted.py on the same representatives with two workers.
+COMPLETE 27915 {'BRANCH': 20566, 'PARITY': 7349} seconds 311.93

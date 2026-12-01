@@ -1,0 +1,30 @@
+{
+  "delta": 3,
+  "codim2_eager": false,
+  "codim2_lazy": true,
+  "input_sha256": "3e2e9f58fb3ce8f5fd464c1fb846641583a365001ca1a072b87f8849dd8b634c",
+  "input_types_by_rank": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 3,
+    "5": 9,
+    "6": 13,
+    "7": 6,
+    "8": 2,
+    "9": 1,
+    "10": 0
+  },
+  "totals": {
+    "INFEASIBLE": 17,
+    "SKIPPED": 18
+  },
+  "initial_totals": {
+    "INFEASIBLE": 14,
+    "OPTIMAL": 3,
+    "SKIPPED": 18
+  },
+  "cuts": 187,
+  "witnesses": [],
+  "seconds": 0.139
+}

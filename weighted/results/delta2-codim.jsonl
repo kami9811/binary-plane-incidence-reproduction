@@ -1,0 +1,4 @@
+{"rank": 3, "index": 0, "status": "INFEASIBLE", "initial": "INFEASIBLE", "cuts": 0, "witness": null}
+{"rank": 4, "index": 0, "status": "INFEASIBLE", "initial": "INFEASIBLE", "cuts": 0, "witness": null}
+{"rank": 5, "index": 0, "status": "SKIPPED", "initial": "SKIPPED", "cuts": 0, "witness": null}
+{"rank": 6, "index": 0, "status": "SKIPPED", "initial": "SKIPPED", "cuts": 0, "witness": null}

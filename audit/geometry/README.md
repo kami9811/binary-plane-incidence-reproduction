@@ -1,0 +1,3 @@
+# Ambient geometry and the 393-plane cover
+
+Run `python3 check_cover.py` and `python3 check_generators.py` from this directory with Python 3.10 or later. Neither command imports the search code. The first generates each subspace once by enumerating binary reduced row echelon matrices and counts the covering multiplicities in both archived coordinate files. The second compares the complete sets of lines and planes in ranks 3 through 8 with those obtained by closing pairs and independent triples under binary addition. For each plane it checks its seven incident lines and their distinct masks. Restricting either equal ambient set to a point support gives the same supported subspaces. These checks address duplicate encodings of planes in the geometry enumeration.

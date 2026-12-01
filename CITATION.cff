@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this version for the computations in the accompanying paper."
+title: "Reproduction code for Small nonnegative vectors in the binary line-plane incidence lattice"
+authors:
+  - family-names: Kawakami
+    given-names: Yuta
+    orcid: "https://orcid.org/0009-0000-0460-968X"
+version: 1.0.0
+repository-code: "https://github.com/kami9811/binary-plane-incidence-reproduction"
+type: software
