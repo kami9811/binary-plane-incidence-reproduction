@@ -1,0 +1,75 @@
+Optional released-generator all-positive rerun, interrupted after independent closure.
+Prefix class sets agree with fast in ranks 1–6.
+Last completed progress report in rank 7: 925/2220 batches, 1216 classes at 1338 seconds.
+Owned group 33570 verified before SIGINT. Launcher exit 130. No processes remained in the group.
+
+Scratch /var/folders/g6/2z9w7dhs3772l4gfbkfbyw3h0000gn/T/simple-all-cv28lhqv
++ c++ -O3 -std=c++17 -DSATURATING8 -DNO_PENCIL_LIFTS -DALL_PARENTS leave_batch.cpp -o leave_batch_sat8
++ /private/tmp/grid-code-20261130-py/bin/python leave_frontier.py 5 audit --dim 7 --saturation --workers 1
+rank 1 batches 0 / 1 types 4 s 0
+finished 1 4 eligible 0 s 0
+rank 2 batches 0 / 2 types 15 s 0
+finished 2 19 eligible 0 s 0
+rank 3 batches 0 / 10 types 37 s 0
+finished 3 132 eligible 1 s 0
+rank 4 batches 0 / 66 types 23 s 1
+finished 4 1275 eligible 13 s 1
+rank 5 batches 0 / 631 types 97 s 1
+finished 5 12862 eligible 411 s 35
+rank 6 batches 0 / 1557 types 349 s 35
+rank 6 batches 109 / 1557 types 5308 s 75
+rank 6 batches 209 / 1557 types 10696 s 115
+rank 6 batches 321 / 1557 types 12691 s 157
+rank 6 batches 455 / 1557 types 12962 s 197
+rank 6 batches 606 / 1557 types 18116 s 237
+rank 6 batches 728 / 1557 types 18617 s 277
+rank 6 batches 891 / 1557 types 20900 s 318
+rank 6 batches 1091 / 1557 types 21781 s 358
+rank 6 batches 1284 / 1557 types 22956 s 398
+rank 6 batches 1553 / 1557 types 23100 s 438
+finished 6 23100 eligible 5342 s 438
+rank 7 batches 0 / 2220 types 21 s 440
+rank 7 batches 49 / 2220 types 529 s 480
+rank 7 batches 84 / 2220 types 726 s 520
+rank 7 batches 128 / 2220 types 875 s 561
+rank 7 batches 163 / 2220 types 928 s 601
+rank 7 batches 224 / 2220 types 1013 s 642
+rank 7 batches 271 / 2220 types 1083 s 684
+rank 7 batches 318 / 2220 types 1132 s 726
+rank 7 batches 344 / 2220 types 1137 s 767
+rank 7 batches 377 / 2220 types 1146 s 810
+rank 7 batches 414 / 2220 types 1152 s 850
+rank 7 batches 463 / 2220 types 1164 s 890
+rank 7 batches 512 / 2220 types 1185 s 931
+rank 7 batches 572 / 2220 types 1196 s 971
+rank 7 batches 611 / 2220 types 1201 s 1011
+rank 7 batches 649 / 2220 types 1202 s 1051
+rank 7 batches 696 / 2220 types 1204 s 1092
+rank 7 batches 733 / 2220 types 1205 s 1136
+rank 7 batches 759 / 2220 types 1206 s 1177
+rank 7 batches 785 / 2220 types 1208 s 1217
+rank 7 batches 817 / 2220 types 1211 s 1257
+rank 7 batches 864 / 2220 types 1211 s 1298
+rank 7 batches 925 / 2220 types 1216 s 1338
+Traceback (most recent call last):
+  File "/Users/macmini-0/.codex/visualizations/2026/11/29/01a2286c-59ae-72f1-acb4-7ca1b4c0af6b/binary-plane-incidence/audit/rank8/nauty_replay.py", line 85, in <module>
+    main()
+  File "/Users/macmini-0/.codex/visualizations/2026/11/29/01a2286c-59ae-72f1-acb4-7ca1b4c0af6b/binary-plane-incidence/audit/rank8/nauty_replay.py", line 56, in main
+    run(python, "leave_frontier.py", "5", "audit", "--dim", "7", "--saturation",
+  File "/Users/macmini-0/.codex/visualizations/2026/11/29/01a2286c-59ae-72f1-acb4-7ca1b4c0af6b/binary-plane-incidence/audit/rank8/nauty_replay.py", line 47, in run
+    subprocess.run(command, cwd=scratch, env=env, check=True, **kwargs)
+  File "/Users/macmini-0/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macmini-0/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1201, in communicate
+    self.wait()
+  File "/Users/macmini-0/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 1264, in wait
+    return self._wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/macmini-0/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2053, in _wait
+    (pid, sts) = self._try_wait(0)
+                 ^^^^^^^^^^^^^^^^^
+  File "/Users/macmini-0/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 2011, in _try_wait
+    (pid, sts) = os.waitpid(self.pid, wait_flags)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

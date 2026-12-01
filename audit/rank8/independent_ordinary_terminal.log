@@ -1,0 +1,12 @@
+parents 1670 eligible 447 lifts 12596 saturation 344 singleton 52
+real 195.71
+user 113.85
+sys 0.16
+class 1 {'lines': 45, 'planes': 5, 'nodes': 1, 'degree_pencil_solutions': 1, 'required_multiplicity_solutions': 1, 'plane_free': 0}
+class 2 {'lines': 45, 'planes': 5, 'nodes': 1, 'degree_pencil_solutions': 1, 'required_multiplicity_solutions': 1, 'plane_free': 0}
+class 3 {'lines': 65, 'planes': 20, 'nodes': 1, 'degree_pencil_solutions': 1, 'required_multiplicity_solutions': 1, 'plane_free': 0}
+class 4 {'lines': 53, 'planes': 8, 'nodes': 1, 'degree_pencil_solutions': 0, 'required_multiplicity_solutions': 0, 'plane_free': 0}
+class 5 {'lines': 45, 'planes': 5, 'nodes': 1, 'degree_pencil_solutions': 1, 'required_multiplicity_solutions': 1, 'plane_free': 0}
+class 6 {'lines': 40, 'planes': 6, 'nodes': 1, 'degree_pencil_solutions': 1, 'required_multiplicity_solutions': 1, 'plane_free': 0}
+/var/folders/g6/2z9w7dhs3772l4gfbkfbyw3h0000gn/T/rank8-independent-prefix-i4uavg21/ordinary/rank8.txt representatives 52 class counts [(1, 7), (2, 2), (3, 2), (4, 25), (5, 6), (6, 10)]
+seconds 0.378

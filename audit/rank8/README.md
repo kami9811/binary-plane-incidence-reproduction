@@ -50,7 +50,7 @@ The fresh fast replay matched \(4,19,132,1275,12862,23100,1670\) rank-one to ran
 
 The separate final split enumerator used the same 1,670 freshly generated rank-seven prefixes. Its 447 eligible parents give 12,599 code lifts, 344 after the saturation and degree tests, and 52 after the singleton plane test. Explicit linear maps place these in the same six archived classes with multiplicities \((7,2,2,25,6,10)\). Its runtime was 270 seconds elapsed and 114 seconds of CPU time on one process with concurrent work.
 
-The fresh maximum-only replay took 390 seconds through rank seven on one worker. The full class sets of the fast and maximum-only runs agree in each rank from one through seven. The maximum-only final lift gave 64,862 lifts from 447 eligible parents, 1,473 after saturation and degree, and 311 after singleton geometry. The 311 match the six archived classes with multiplicities \((34,8,20,196,18,35)\). The released affine check found 196 with no exact solution and 115 with a plane in every solution, with maximum nullity six. OR-Tools gave INFEASIBLE on all 311. The fresh fast and all-positive runs also agree on the full class set in each rank from one through six. The extra fresh all-positive rank-seven replay is outside the completed measurements above.
+The fresh maximum-only replay took 390 seconds through rank seven on one worker. The full class sets of the fast and maximum-only runs agree in each rank from one through seven. The maximum-only final lift gave 64,862 lifts from 447 eligible parents, 1,473 after saturation and degree, and 311 after singleton geometry. The 311 match the six archived classes with multiplicities \((34,8,20,196,18,35)\). The released affine check found 196 with no exact solution and 115 with a plane in every solution, with maximum nullity six. OR-Tools gave INFEASIBLE on all 311. The fresh fast and all-positive runs also agree on the full class set in each rank from one through six. The extra fresh all-positive replay was cancelled after both independent branches finished. Its rank-seven progress stopped after the last report at 925 of 2,220 batches, and ranks one through six provide the completed comparison for that variant.
 
 | Archived class | Supported lines | Supported planes | Exact degree and pencil assignments | Plane-free |
 |---|---:|---:|---:|---:|
@@ -71,7 +71,21 @@ As positive controls for the same terminal domain solver, the weighted local wit
 
 At an ordinary step, the search permits every maximum-multiplicity nonzero kernel, determined solely by point multiplicity. It tests nonzero singletons and the projected saturation bound at the child. In the marked branch through rank six it permits the same kernel choices and enforces the zero-fiber condition. In the marked lift to rank seven it admits every division of the old zero fiber into weights two through five and four through ten. Every other fiber of that child has multiplicity at most ten. These bounds are symmetric under the permitted old-row orientation at nonzero independent column types. A true marked quotient at rank seven has an eligible parent obtained by collapsing the image of the two marked points. The relaxed checks use the orthogonality equations, codeword cap, and singleton supports.
 
-The comparison checks the entire prefix class set at each rank, including classes with positive zero-column multiplicity. The file `parents.tsv` records a literal parent row index for each independently generated row. Adding the two halves of a child table recovers precisely its recorded parent in the previous level, with both row indices zero-based. The wrapper also checks the marked split at every rank-seven row. Exact class agreement and these parent links check reachability from rank zero for every rank-seven class.
+The comparison checks the entire prefix class set at each rank, including classes with positive zero-column multiplicity. The file `parents.tsv` records a literal parent row index for each independently generated row. Adding the two halves of a child table recovers precisely its recorded parent in the previous level, with both row indices zero-based. The wrapper also checks the marked split at every rank-seven row. Each `match-<rank>.tsv` gives the independently generated row index for each released-generator representative. These class matches and parent links check reachability from rank zero for every rank-seven class.
+
+| Rank | Ordinary prefix classes | Marked prefix classes |
+|---|---:|---:|
+| 1 | 4 | 5 |
+| 2 | 19 | 27 |
+| 3 | 132 | 193 |
+| 4 | 1,275 | 1,519 |
+| 5 | 12,862 | 9,360 |
+| 6 | 23,100 | 23,540 |
+| 7 | 1,670 | 43,909 |
+
+The independently generated and released-generator class sets have empty symmetric difference in all 14 comparisons. The parent link checks cover all 39,062 ordinary rows and all 78,553 marked rows. Prefix generation on two workers took about 70 seconds for ordinary and 13 seconds for marked. The independently generated marked rank-seven file fed directly into `split_last.cpp`. Its 155 eligible rows give 475 final lifts, with 206 passing saturation and 4 passing singleton geometry. Explicit linear maps give the same three terminal classes with multiplicities \((2,1,1)\). The independently generated ordinary rank-seven file similarly feeds directly into the separate final split enumerator. Its 447 eligible rows give 12,596 lifts, with 344 passing saturation and degree and 52 passing singleton geometry. Those give the six terminal classes with multiplicities \((7,2,2,25,6,10)\). The difference from the 12,599 lifts on the fast replay's representatives reflects the choice of coordinates and split orientation. The independent terminal degree and pencil checks exclude all nine classes.
+
+Run traces are saved in `independent_prefix.log`, `independent_ordinary_terminal.log`, and `independent_marked_terminal.log`. The completed released-generator replays are in `released_replays.log`. The cancelled optional run is recorded separately in `optional_all_positive_partial.log`.
 
 ## Reproduction gap
 
@@ -121,4 +135,10 @@ Set `simple`, `maximum`, `relaxed`, and `fiber` to the scratch paths printed by 
 ```sh
 python3 audit/rank8/independent_prefix.py /path/to/nauty2_9_1 \
     --ordinary-reference "$simple" --marked-reference "$relaxed" --workers 2
+"$relaxed/split_last" simple < "$independent/ordinary/level-7.txt" > "$independent/ordinary/rank8.txt"
+"$relaxed/split_last" weighted < "$independent/marked/level-7.txt" > "$independent/marked/rank8.txt"
+python3 audit/rank8/terminal_domains.py simple rank8/weak-rank8-six.txt "$independent/ordinary/rank8.txt"
+python3 audit/rank8/terminal_domains.py weighted weighted8/rank8-three-certificate.txt "$independent/marked/rank8.txt"
 ```
+
+Set `independent` to the scratch path printed by `independent_prefix.py`.

@@ -1,0 +1,120 @@
+Fresh rank-zero replays of the released generators with the nauty backend.
+
+[simple-fast]
+Scratch /var/folders/g6/2z9w7dhs3772l4gfbkfbyw3h0000gn/T/simple-fast-zjbdvunk
++ c++ -O3 -std=c++17 -DSATURATING8 -DNO_PENCIL_LIFTS leave_batch.cpp -o leave_batch_sat8
++ /Applications/Xcode.app/Contents/Developer/usr/bin/python3 leave_frontier.py 5 audit --dim 7 --saturation --workers 1
+finished 1 4 eligible 0 s 0
+finished 2 19 eligible 0 s 0
+finished 3 132 eligible 1 s 0
+finished 4 1275 eligible 13 s 1
+finished 5 12862 eligible 411 s 7
+rank 6 batches 521 / 1305 types 6024 s 40
+rank 6 batches 984 / 1305 types 14874 s 80
+finished 6 23100 eligible 5342 s 105
+rank 7 batches 0 / 1450 types 0 s 106
+rank 7 batches 412 / 1450 types 208 s 146
+rank 7 batches 619 / 1450 types 515 s 187
+rank 7 batches 836 / 1450 types 714 s 227
+rank 7 batches 976 / 1450 types 935 s 267
+rank 7 batches 1062 / 1450 types 1053 s 307
+rank 7 batches 1198 / 1450 types 1256 s 348
+finished 7 1670 eligible 1223 s 380
++ c++ -O3 -std=c++17 /Users/macmini-0/.codex/visualizations/2026/11/29/01a2286c-59ae-72f1-acb4-7ca1b4c0af6b/binary-plane-incidence/rank8/check_last.cpp -o check_last
++ ./check_last
+parents 1670 eligible 447 code lifts 66110 saturation-and-degree bound 1369 plus singleton planes 227
+
+[simple-maximum]
+Scratch /var/folders/g6/2z9w7dhs3772l4gfbkfbyw3h0000gn/T/simple-maximum-wna8p5ed
++ c++ -O3 -std=c++17 -DSATURATING8 -DNO_PENCIL_LIFTS leave_batch.cpp -o leave_batch_sat8
++ /private/tmp/grid-code-20261130-py/bin/python leave_frontier.py 5 audit --dim 7 --saturation --workers 1
+rank 1 batches 0 / 1 types 4 s 0
+finished 1 4 eligible 0 s 0
+rank 2 batches 0 / 2 types 4 s 0
+finished 2 19 eligible 0 s 0
+rank 3 batches 0 / 10 types 2 s 0
+finished 3 132 eligible 1 s 0
+rank 4 batches 0 / 61 types 2 s 0
+finished 4 1275 eligible 13 s 1
+rank 5 batches 0 / 570 types 4 s 1
+finished 5 12862 eligible 411 s 7
+rank 6 batches 0 / 1305 types 0 s 7
+rank 6 batches 631 / 1305 types 8336 s 47
+rank 6 batches 1111 / 1305 types 18101 s 87
+finished 6 23100 eligible 5342 s 102
+rank 7 batches 0 / 1450 types 0 s 102
+rank 7 batches 458 / 1450 types 411 s 142
+rank 7 batches 632 / 1450 types 600 s 182
+rank 7 batches 814 / 1450 types 750 s 223
+rank 7 batches 991 / 1450 types 994 s 263
+rank 7 batches 1103 / 1450 types 1188 s 303
+rank 7 batches 1164 / 1450 types 1253 s 343
+rank 7 batches 1375 / 1450 types 1553 s 383
+finished 7 1670 eligible 1223 s 390
++ c++ -O3 -std=c++17 /Users/macmini-0/.codex/visualizations/2026/11/29/01a2286c-59ae-72f1-acb4-7ca1b4c0af6b/binary-plane-incidence/rank8/check_last.cpp -o check_last
++ ./check_last
+parents 1670 eligible 447 code lifts 64862 saturation-and-degree bound 1473 plus singleton planes 311
+
+[weighted-relaxed]
+Scratch /var/folders/g6/2z9w7dhs3772l4gfbkfbyw3h0000gn/T/weighted-relaxed-okcotr5_
++ c++ -O3 -std=c++17 -DNO_PENCIL_LIFTS -DNO_WEIGHTED_SATURATION -DWEIGHTED_PREFIX leave_batch.cpp -o leave_batch_prefix
++ c++ -O3 -std=c++17 -DNO_PENCIL_LIFTS -DNO_WEIGHTED_SATURATION -DWEIGHTED_FIRST_LIFT -DALL_PARENTS leave_batch.cpp -o leave_batch_weighted_first
++ /Applications/Xcode.app/Contents/Developer/usr/bin/python3 leave_frontier.py 5 audit --dim 6 --binary leave_batch_prefix --workers 2
+finished 1 5 eligible 0 s 0
+finished 2 27 eligible 0 s 0
+finished 3 193 eligible 0 s 0
+finished 4 1519 eligible 0 s 1
+finished 5 9360 eligible 0 s 4
+finished 6 23540 eligible 0 s 23
++ /Applications/Xcode.app/Contents/Developer/usr/bin/python3 first_lift.py leave5_audit/rank6.json rank7.json --workers 2
+batches 3177 / 5885 types 14411 elapsed 30
+parents 23540 children 43909 elapsed 59
++ c++ -O3 -std=c++17 -DNO_STRONG_FINAL -DNO_FINAL_DEGREE check_last_weighted.cpp -o check_last_weighted
++ /Applications/Xcode.app/Contents/Developer/usr/bin/python3 last_lift.py rank7.json rank8.txt --workers 2
+parents 43909 eligible 43909 marked code lifts 401300 post-saturation 414 after final projected filters 18 elapsed 15
+
+[weighted-fiber]
+Scratch /var/folders/g6/2z9w7dhs3772l4gfbkfbyw3h0000gn/T/weighted-fiber-42x8_fc_
++ c++ -O3 -std=c++17 -DNO_PENCIL_LIFTS -DWEIGHTED_PREFIX leave_batch.cpp -o leave_batch_prefix
++ c++ -O3 -std=c++17 -DNO_PENCIL_LIFTS -DWEIGHTED_FIRST_LIFT -DALL_PARENTS leave_batch.cpp -o leave_batch_weighted_first
++ /private/tmp/grid-code-20261130-py/bin/python leave_frontier.py 5 audit --dim 6 --binary leave_batch_prefix --workers 1
+rank 1 batches 0 / 1 types 4 s 0
+finished 1 4 eligible 0 s 0
+rank 2 batches 0 / 2 types 3 s 0
+finished 2 18 eligible 0 s 0
+rank 3 batches 0 / 9 types 0 s 0
+finished 3 104 eligible 0 s 0
+rank 4 batches 0 / 52 types 0 s 1
+finished 4 588 eligible 0 s 1
+rank 5 batches 0 / 294 types 0 s 1
+finished 5 1527 eligible 0 s 3
+rank 6 batches 0 / 764 types 0 s 4
+finished 6 525 eligible 0 s 23
++ /private/tmp/grid-code-20261130-py/bin/python first_lift.py leave5_audit/rank6.json rank7.json --workers 1
+parents 525 children 145 elapsed 7
++ c++ -O3 -std=c++17 -DNO_STRONG_FINAL check_last_weighted.cpp -o check_last_weighted
++ /private/tmp/grid-code-20261130-py/bin/python last_lift.py rank7.json rank8.txt --workers 1
+parents 145 eligible 145 marked code lifts 1071 post-saturation 326 after final projected filters 18 elapsed 0
+
+[weighted-strong]
+Scratch /var/folders/g6/2z9w7dhs3772l4gfbkfbyw3h0000gn/T/weighted-strong-kitlvnr1
++ c++ -O3 -std=c++17 -DPROJECTED_MAXIMAL -DWEIGHTED_PREFIX leave_batch.cpp -o leave_batch_prefix
++ c++ -O3 -std=c++17 -DPROJECTED_MAXIMAL -DWEIGHTED_FIRST_LIFT -DALL_PARENTS leave_batch.cpp -o leave_batch_weighted_first
++ /private/tmp/grid-code-20261130-py/bin/python leave_frontier.py 5 audit --dim 6 --binary leave_batch_prefix --workers 1
+rank 1 batches 0 / 1 types 4 s 0
+finished 1 4 eligible 0 s 0
+rank 2 batches 0 / 2 types 3 s 0
+finished 2 18 eligible 0 s 0
+rank 3 batches 0 / 9 types 0 s 1
+finished 3 104 eligible 0 s 1
+rank 4 batches 0 / 52 types 0 s 1
+finished 4 584 eligible 0 s 1
+rank 5 batches 0 / 292 types 0 s 1
+finished 5 980 eligible 0 s 3
+rank 6 batches 0 / 490 types 0 s 3
+finished 6 147 eligible 0 s 14
++ /private/tmp/grid-code-20261130-py/bin/python first_lift.py leave5_audit/rank6.json rank7.json --workers 1
+parents 147 children 28 elapsed 2
++ c++ -O3 -std=c++17 check_last_weighted.cpp -o check_last_weighted
++ /private/tmp/grid-code-20261130-py/bin/python last_lift.py rank7.json rank8.txt --workers 1
+parents 28 eligible 28 marked code lifts 771 post-saturation 320 after final projected filters 0 elapsed 0

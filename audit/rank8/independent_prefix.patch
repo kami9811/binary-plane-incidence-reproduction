@@ -1,0 +1,266 @@
+--- point_types.cpp
++++ point_types.cpp
+@@ -164,65 +164,25 @@
+ 
+ using Relations = std::array<Bits, mass>;
+ 
+-// Relations use indices in the list of occupied parent fibers.
+-Relations singleton_relations(const Row& row, const std::vector<int>& points) {
+-    Relations relations{};
+-    for (int p : points) {
+-        if (!p || row[p] != 1) continue;
+-        const auto directions = pencil_directions(row, points, p);
+-        Bits common = (Bits{1} << points.size()) - 1;
+-        bool found = false;
+-        for (int x : directions) {
+-            for (int y : directions) {
+-                if (x >= y || !row[x ^ y] || !row[x ^ y ^ p]) continue;
+-                Bits plane = 0;
+-                for (int i = 0; i < static_cast<int>(points.size()); ++i) {
+-                    const int q = points[i];
+-                    if (row[q] == 1 && (q == p || q == x || q == y || q == (x ^ y) ||
+-                        q == (x ^ p) || q == (y ^ p) || q == (x ^ y ^ p)))
+-                        plane |= Bits{1} << i;
+-                }
+-                common &= plane;
+-                found = true;
+-            }
+-        }
+-        if (!found) throw std::runtime_error("parent has singleton outside planes");
+-
+-        std::array<int, last_rank> coordinates{};
+-        Relations explanation{};
+-        while (common) {
+-            const int i = __builtin_ctzll(common);
+-            common &= common - 1;
+-            int value = points[i];
+-            Bits used = Bits{1} << i;
+-            while (value && coordinates[top(value)]) {
+-                const int k = top(value);
+-                value ^= coordinates[k];
+-                used ^= explanation[k];
+-            }
+-            if (value) {
+-                coordinates[top(value)] = value;
+-                explanation[top(value)] = used;
+-            } else {
+-                add_to_basis(relations, used);
+-            }
+-        }
+-    }
+-    return relations;
+-}
+-
+-// Keep a maximum-weight kernel. Among tied kernels, retain those with maximum
+-// sum of pairwise products of the weights in its two-element fibers.
+-bool preferred_kernel(const Row& row, const std::vector<int>& points, int kernel) {
+-    auto score = [&](int direction) {
+-        int total = 0;
+-        for (int p : points) total += row[p] * row[p ^ direction];
+-        return total;
+-    };
+-    const int current = score(kernel);
+-    for (int p : points)
+-        if (p && p != kernel && row[p] == row[kernel] && score(p) > current) return false;
+-    return true;
++enum class Branch { ordinary, marked };
++
++// Upper-bound the represented source vectors over each quotient point.
++bool projection_can_saturate(const Row& quotient) {
++    const int fiber = 256 / static_cast<int>(quotient.size());
++    std::vector<int> capacity(quotient.size()), bound(quotient.size());
++    const auto points = support(quotient);
++    bound[0] = 1;
++    for (int x : points) {
++        const int u = std::min<int>(quotient[x], fiber - (x == 0));
++        capacity[x] = u;
++        bound[x] += u - 3 * quotient[x];
++        bound[0] += u * (u - 1) / 2;
++        for (int y : points) {
++            if (y >= x) break;
++            bound[x ^ y] += u * capacity[y];
++        }
++    }
++    return *std::min_element(bound.begin(), bound.end()) >= fiber;
+ }
+ 
+ struct Fiber {
+@@ -237,18 +197,18 @@
+ 
+ class Refinements {
+ public:
+-    Refinements(const Row& parent, bool terminal_rank, Classes& output)
+-        : parent_(parent), terminal_rank_(terminal_rank), output_(output),
++    Refinements(const Row& parent, Branch branch, Classes& output)
++        : parent_(parent), branch_(branch), output_(output),
+           size_(static_cast<int>(parent.size())), rank_(top(size_)),
++          marked_lift_(branch == Branch::marked && rank_ == 6),
+           points_(support(parent)), child_(2 * size_) {}
+ 
+     std::uint64_t run() {
+         if (!parent_[0]) return 0;
+-        if (terminal_rank_ && parent_[0] > 5) return 0;
+-        if (rank_ && *std::max_element(parent_.begin() + 1, parent_.end()) > 2 * parent_[0])
++        if (!marked_lift_ && rank_ &&
++            *std::max_element(parent_.begin() + 1, parent_.end()) > 2 * parent_[0])
+             return 0;
+ 
+-        relations_ = singleton_relations(parent_, points_);
+         for (int bit = 0; bit < rank_; ++bit) {
+             Bits equation = 0;
+             for (int i = 0; i < static_cast<int>(points_.size()); ++i)
+@@ -256,8 +216,16 @@
+             add_to_basis(relations_, equation);
+         }
+         prepare_words();
+-        const int lower = terminal_rank_ ? parent_[0] : 1;
+-        const int upper = std::min<int>(parent_[0], maximum_weight);
++        int lower = 1, upper = std::min<int>(parent_[0], maximum_weight);
++        if (branch_ == Branch::marked) {
++            if (marked_lift_) {
++                lower = std::max(4, parent_[0] - 5);
++                upper = std::min(10, parent_[0] - 2);
++            } else {
++                upper = std::min(upper, parent_[0] - 6);
++                if (rank_ == 5) lower = std::max(lower, parent_[0] - 15);
++            }
++        }
+         for (kernel_weight_ = lower; kernel_weight_ <= upper; ++kernel_weight_)
+             if (prepare_fibers()) search(0, fixed_word_, fixed_weight_, 0);
+         return refinements_;
+@@ -281,10 +249,11 @@
+     bool prepare_fibers() {
+         variables_.clear();
+         int offset = 0;
++        const int cap = marked_lift_ ? 10 : kernel_weight_;
+         for (int i = 0; i < static_cast<int>(points_.size()); ++i) {
+             const int x = points_[i], count = parent_[x];
+-            const int lower = x ? std::max(0, count - kernel_weight_) : kernel_weight_;
+-            const int upper = x ? std::min(count, kernel_weight_) : kernel_weight_;
++            const int lower = x ? std::max(0, count - cap) : kernel_weight_;
++            const int upper = x ? std::min(count, cap) : kernel_weight_;
+             if (lower > upper) return false;
+             variables_.push_back({x, i, lower, upper, offset, count});
+             offset += count;
+@@ -340,9 +309,8 @@
+                 const int next = weight(word ^ other);
+                 if (next == 0 || next > maximum_weight) return;
+             }
+-            const auto points = support(child_);
+-            if (!singleton_planes(child_, points) || !preferred_kernel(child_, points, size_))
+-                return;
++            if (branch_ == Branch::ordinary && !projection_can_saturate(child_)) return;
++            if (!singleton_planes(child_, support(child_))) return;
+             ++refinements_;
+             output_.try_emplace(canonical_key(child_, false), child_);
+             return;
+@@ -361,9 +329,10 @@
+     }
+ 
+     const Row& parent_;
+-    bool terminal_rank_;
++    Branch branch_;
+     Classes& output_;
+     int size_, rank_, kernel_weight_ = 0;
++    const bool marked_lift_;
+     std::vector<int> points_;
+     Row child_;
+     std::vector<Fiber> variables_;
+@@ -409,7 +378,7 @@
+     return rows;
+ }
+ 
+-void generate(const std::string& directory, int workers, int start, int end, bool prune_last) {
++void generate(const std::string& directory, int workers, int start, int end, Branch branch) {
+     std::vector<Row> rows = start > 1
+         ? read_rows(directory + "/level-" + std::to_string(start - 1) + ".txt", start - 1)
+         : std::vector<Row>{Row{mass}};
+@@ -421,7 +390,7 @@
+         std::vector<std::thread> threads;
+         for (int worker = 0; worker < workers; ++worker) threads.emplace_back([&, worker] {
+             for (std::size_t task; (task = next++) < rows.size();)
+-                tally[worker] += Refinements(rows[task], prune_last && rank == last_rank,
++                tally[worker] += Refinements(rows[task], branch,
+                                             shards[worker]).run();
+         });
+         for (auto& thread : threads) thread.join();
+@@ -451,30 +420,33 @@
+     }
+ }
+ 
+-Classes checked_keys(const std::vector<Row>& rows) {
+-    Classes keys;
+-    for (const Row& row : rows) {
++using ClassIndices = std::unordered_map<std::string, std::size_t>;
++
++ClassIndices checked_keys(const std::vector<Row>& rows) {
++    ClassIndices keys;
++    for (std::size_t index = 0; index < rows.size(); ++index) {
++        const Row& row = rows[index];
+         const auto weights = form_weights(row);
+-        if (!terminal(row) || !singleton_planes(row, support(row)) ||
++        if (!singleton_planes(row, support(row)) ||
+             std::any_of(weights.begin() + 1, weights.end(), [](int w) {
+                 return w <= 0 || w > maximum_weight || (w & 3);
+             }))
+             throw std::runtime_error("invalid terminal row");
+-        keys.try_emplace(canonical_key(row, true), row);
++        keys.try_emplace(canonical_key(row, true), index);
+     }
+     return keys;
+ }
+ 
+ void compare(const std::string& directory, int rank, const std::string& archive) {
+-    const auto generated = read_rows(directory + "/types-" + std::to_string(rank) + ".txt", rank);
++    const auto generated = read_rows(directory + "/level-" + std::to_string(rank) + ".txt", rank);
+     const auto original = read_rows(archive, rank);
+     const auto generated_keys = checked_keys(generated);
+     const auto original_keys = checked_keys(original);
+     int missing = 0, extra = 0, heavy = 0;
+-    for (const auto& [key, row] : original_keys) missing += !generated_keys.count(key);
+-    for (const auto& [key, row] : generated_keys) {
++    for (const auto& entry : original_keys) missing += !generated_keys.count(entry.first);
++    for (const auto& [key, index] : generated_keys) {
+         extra += !original_keys.count(key);
+-        heavy += share_heavy_line(row);
++        heavy += share_heavy_line(generated[index]);
+     }
+     const auto generated_duplicates = generated.size() - generated_keys.size();
+     const auto archived_duplicates = original.size() - original_keys.size();
+@@ -485,6 +457,14 @@
+               << " missing=" << missing << " extra=" << extra << " heavy=" << heavy << '\n';
+     if (generated_duplicates || archived_duplicates || missing || extra)
+         throw std::runtime_error("classification mismatch");
++    std::vector<std::size_t> match(original.size());
++    for (const auto& [key, index] : original_keys)
++        match[index] = generated_keys.at(key);
++    std::ofstream witness(directory + "/match-" + std::to_string(rank) + ".tsv");
++    witness << "reference_index\tindependent_index\n";
++    for (std::size_t i = 0; i < match.size(); ++i)
++        witness << i << '\t' << match[i] << '\n';
++    if (!witness) throw std::runtime_error("cannot write class matches");
+ }
+ } // namespace
+ 
+@@ -494,14 +474,18 @@
+             const int rank = std::stoi(argv[3]);
+             if (rank < 1 || rank > last_rank) throw std::runtime_error("rank must be 1 through 7");
+             compare(argv[2], rank, argv[4]);
+-        } else if (argc == 6 && std::string(argv[1]) == "generate") {
++        } else if (argc == 7 && std::string(argv[1]) == "generate") {
+             const int workers = std::stoi(argv[3]);
+             const int start = std::stoi(argv[4]), end = std::stoi(argv[5]);
+             if (workers <= 0 || start < 1 || start > end || end > last_rank)
+                 throw std::runtime_error("invalid thread count or rank range");
+-            generate(argv[2], workers, start, end, true);
++            const std::string kind(argv[6]);
++            if (kind != "ordinary" && kind != "marked")
++                throw std::runtime_error("branch must be ordinary or marked");
++            generate(argv[2], workers, start, end,
++                     kind == "ordinary" ? Branch::ordinary : Branch::marked);
+         } else {
+-            throw std::runtime_error("usage: point_types generate DIR THREADS START END or "
++            throw std::runtime_error("usage: point_types generate DIR THREADS START END BRANCH or "
+                                      "point_types compare DIR RANK ARCHIVE_TEXT");
+         }
+     } catch (const std::exception& error) {

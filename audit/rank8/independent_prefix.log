@@ -1,0 +1,54 @@
+Independent rank-zero prefix generation on macOS arm64
+2bedf6de1add0c803ce560491a1712d7d7c9b92558e994c003df2feabc4363d3 audit/types/point_types.cpp
+bf89b20d213a37de0af892a1a73137eb84883b28e5c33766a9d1b7a0c2717f8b audit/rank8/independent_prefix.patch
+
+Scratch /var/folders/g6/2z9w7dhs3772l4gfbkfbyw3h0000gn/T/rank8-independent-prefix-i4uavg21
+Independent branch ordinary
+rank 1: retained_lifts=4 prefix_classes=4 terminal_types=0 heavy=0 seconds=0.000304709
+rank 2: retained_lifts=19 prefix_classes=19 terminal_types=0 heavy=0 seconds=0.00026675
+rank 3: retained_lifts=216 prefix_classes=132 terminal_types=1 heavy=1 seconds=0.0008015
+rank 4: retained_lifts=5219 prefix_classes=1275 terminal_types=13 heavy=13 seconds=0.0212617
+rank 5: retained_lifts=109867 prefix_classes=12862 terminal_types=411 heavy=408 seconds=1.23129
+rank 6: retained_lifts=176359 prefix_classes=23100 terminal_types=5342 heavy=4136 seconds=26.0465
+rank 7: retained_lifts=8882 prefix_classes=1670 terminal_types=1223 heavy=480 seconds=42.5794
+rank 1: generated=4 archived=4 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=0
+rank 2: generated=19 archived=19 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=17
+rank 3: generated=132 archived=132 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=125
+rank 4: generated=1275 archived=1275 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=1230
+rank 5: generated=12862 archived=12862 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=12221
+rank 6: generated=23100 archived=23100 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=17900
+rank 7: generated=1670 archived=1670 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=886
+Independent branch marked
+rank 1: retained_lifts=5 prefix_classes=5 terminal_types=0 heavy=0 seconds=0.0002635
+rank 2: retained_lifts=27 prefix_classes=27 terminal_types=0 heavy=0 seconds=0.000242542
+rank 3: retained_lifts=288 prefix_classes=193 terminal_types=0 heavy=0 seconds=0.000861416
+rank 4: retained_lifts=5010 prefix_classes=1519 terminal_types=0 heavy=0 seconds=0.0151281
+rank 5: retained_lifts=48305 prefix_classes=9360 terminal_types=0 heavy=0 seconds=0.252996
+rank 6: retained_lifts=124694 prefix_classes=23540 terminal_types=0 heavy=0 seconds=2.29405
+rank 7: retained_lifts=99114 prefix_classes=43909 terminal_types=0 heavy=0 seconds=10.2101
+rank 1: generated=5 archived=5 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=0
+rank 2: generated=27 archived=27 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=21
+rank 3: generated=193 archived=193 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=164
+rank 4: generated=1519 archived=1519 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=1390
+rank 5: generated=9360 archived=9360 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=8112
+rank 6: generated=23540 archived=23540 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=17719
+rank 7: generated=43909 archived=43909 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=35503
+
+Comparison rerun with row-index match tables
+rank 1: generated=4 archived=4 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=0
+rank 2: generated=19 archived=19 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=17
+rank 3: generated=132 archived=132 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=125
+rank 4: generated=1275 archived=1275 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=1230
+rank 5: generated=12862 archived=12862 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=12221
+rank 6: generated=23100 archived=23100 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=17900
+rank 7: generated=1670 archived=1670 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=886
+rank 1: generated=5 archived=5 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=0
+rank 2: generated=27 archived=27 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=21
+rank 3: generated=193 archived=193 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=164
+rank 4: generated=1519 archived=1519 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=1390
+rank 5: generated=9360 archived=9360 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=8112
+rank 6: generated=23540 archived=23540 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=17719
+rank 7: generated=43909 archived=43909 generated_duplicates=0 archived_duplicates=0 missing=0 extra=0 heavy=35503
+
+ordinary literal parent links 39062 released rank-seven classes traced to rank-zero seed 1670
+marked literal parent links 78553 released rank-seven classes traced to rank-zero seed 43909
