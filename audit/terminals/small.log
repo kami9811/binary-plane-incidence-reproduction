@@ -1,8 +1,8 @@
 COMPLETE 1 Counter({False: 1}) nodes 1 largest 1
 COMPLETE 0 {} seconds 0.01
 COMPLETE 4 Counter({False: 4}) nodes 2 largest 1
-COMPLETE 2 {'PARITY': 2} seconds 0.08
+COMPLETE 2 {'BRANCH': 2} seconds 0.08
 COMPLETE 35 Counter({False: 35}) nodes 16 largest 3
-COMPLETE 17 {'PARITY': 17} seconds 0.08
+COMPLETE 17 {'BRANCH': 14, 'PARITY': 3} seconds 0.08
 COMPLETE 692 Counter({False: 692}) nodes 345 largest 5
-COMPLETE 393 {'PARITY': 393} seconds 2.35
+COMPLETE 393 {'BRANCH': 318, 'PARITY': 75} seconds 5.18

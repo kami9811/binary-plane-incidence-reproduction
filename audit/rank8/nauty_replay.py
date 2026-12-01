@@ -80,6 +80,15 @@ def main():
         run(*compiler, *final_flags, "check_last_weighted.cpp", "-o", "check_last_weighted")
         run(python, "last_lift.py", "rank7.json", "rank8.txt", "--workers", workers)
 
+    terminal = scratch / "rank8.txt"
+    if args.variant == "weighted-strong":
+        if terminal.read_text().strip():
+            raise ValueError("The strong weighted traversal must have no terminal rows.")
+    else:
+        reference = (RELEASE / "rank8/weak-rank8-six.txt" if branch == "simple"
+                     else RELEASE / "weighted8/rank8-three-certificate.txt")
+        run(python, HERE / "terminal_domains.py", branch, reference, terminal)
+
 
 if __name__ == "__main__":
     main()

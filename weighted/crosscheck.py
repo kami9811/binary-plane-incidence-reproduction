@@ -4,6 +4,10 @@ from itertools import combinations
 from pathlib import Path
 import argparse
 import json
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from audit.terminals.check_trace import check as check_trace
 
 
 def rows_of_geometry(s):
@@ -164,16 +168,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('input', type=Path)
     parser.add_argument('trace', type=Path)
-    parser.add_argument('--delta', type=int, default=5)
+    parser.add_argument('--delta', type=int, help='check the deficiency inferred from the point weights')
     args = parser.parse_args()
     data = json.loads(args.input.read_text())
+    weights = {sum(s) for rows in data.values() for s in rows}
+    if len(weights) != 1:
+        raise ValueError('The trace must describe one deficiency.')
+    delta, remainder = divmod(weights.pop(), 7)
+    if remainder or delta <= 0 or (args.delta is not None and args.delta != delta):
+        raise ValueError('Point weights do not match the requested deficiency.')
+    check_trace(args.input, args.trace, allow_witnesses=True)
     checked = Counter()
     size = Counter()
     for line in args.trace.read_text().splitlines():
         row = json.loads(line)
         if row['initial'] not in ('FEASIBLE', 'OPTIMAL'):
             continue
-        outcome, freedom = check(data[str(row['rank'])][row['index']], args.delta)
+        outcome, freedom = check(data[str(row['rank'])][row['index']], delta)
         assert (outcome == 'FEASIBLE') == (row['status'] in ('FEASIBLE', 'OPTIMAL')), row
         checked[outcome] += 1
         size[freedom] += 1

@@ -147,6 +147,8 @@ def shifts_for_parity(s, delta, support, lines, planes, point_masks, sections, c
 
 
 def check(s, delta):
+    if s[0] or sum(s) != 7 * delta:
+        raise ValueError("The total point weight must be seven times the deficiency")
     support, lines, point_masks, planes = rows_of_geometry(s)
     sections = list(rows_of_sections(s, support, lines))
     system = parity_system(s, delta, support, lines, point_masks, sections)
@@ -165,8 +167,8 @@ def check(s, delta):
 
 
 def check_type(task):
-    rank, index, s = task
-    outcome, freedom, witness = check(s, 5)
+    rank, index, s, delta = task
+    outcome, freedom, witness = check(s, delta)
     return rank, index, outcome, freedom, witness
 
 
@@ -176,14 +178,18 @@ def main():
     parser.add_argument("output", type=Path, help="Write one decision per line in JSON.")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--expected-heavy", type=int)
+    parser.add_argument("--delta", type=int, help="Check that each input type has total point weight 7 times this deficiency.")
     args = parser.parse_args()
     data = json.loads(args.input.read_text())
     tasks = []
     for rank, rows in data.items():
         for i, s in enumerate(rows):
+            delta, remainder = divmod(sum(s), 7)
+            if s[0] or remainder or delta <= 0 or (args.delta is not None and delta != args.delta):
+                raise ValueError(f"Rank {rank}, row {i}: invalid point weight for the requested deficiency")
             heavy = {p for p, n in enumerate(s) if p and n >= 2}
             if any(a ^ b in heavy for a, b in combinations(heavy, 2)):
-                tasks.append((int(rank), i, s))
+                tasks.append((int(rank), i, s, delta))
     if args.expected_heavy is not None and len(tasks) != args.expected_heavy:
         raise SystemExit(f"Expected {args.expected_heavy} heavy-line candidates; found {len(tasks)}")
 

@@ -44,6 +44,7 @@ def compare(executable, scratch):
     if set(archive) != set(map(str, range(1, 8))):
         raise ValueError("Expected an archive containing ranks one through seven.")
     totals = {"generated": 0, "heavy": 0}
+    fresh = {}
     for rank, expected in enumerate(EXPECTED_TYPES, start=1):
         rows = archive[str(rank)]
         if any(len(row) != 1 << rank for row in rows):
@@ -59,10 +60,16 @@ def compare(executable, scratch):
         fields = dict(entry.split("=") for entry in report.split(": ", 1)[1].split())
         if int(fields["generated"]) != expected:
             raise ValueError(f"Unexpected terminal type count at rank {rank}.")
+        with (scratch / f"types-{rank}.txt").open(encoding="ascii") as stream:
+            fresh[str(rank)] = [list(map(int, line.split())) for line in stream]
+        if len(fresh[str(rank)]) != expected or any(len(row) != 1 << rank for row in fresh[str(rank)]):
+            raise ValueError(f"Incomplete generated coordinates at rank {rank}.")
         for field in totals:
             totals[field] += int(fields[field])
     if totals["generated"] != sum(EXPECTED_TYPES) or totals["heavy"] != EXPECTED_HEAVY:
         raise ValueError(f"Unexpected totals: {totals}")
+    (scratch / "candidates.json").write_text(json.dumps(fresh, separators=(",", ":")) + "\n")
+    print(f"Terminal solver input: {scratch / 'candidates.json'}", flush=True)
     print(f"PASS terminal_types={totals['generated']} heavy={totals['heavy']}", flush=True)
 
 

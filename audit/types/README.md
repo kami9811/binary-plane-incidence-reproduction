@@ -108,7 +108,7 @@ python3 audit/types/replay.py --nauty /path/to/nauty2_9_1 --workers 3
 
 The command builds its own executable in a fresh scratch directory and reports
 that path. Each `types-RANK.txt` contains space-separated coordinate
-representatives. The representatives and retained-lift counts may vary with
+representatives. The replay also writes `candidates.json` in the scratch directory for both terminal solvers (see `audit/terminals/README.md`). The representatives and retained-lift counts may vary with
 thread scheduling. The full equivalence check, number of classes and heavy-line
 counts are invariant.
 

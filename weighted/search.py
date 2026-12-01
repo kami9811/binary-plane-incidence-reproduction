@@ -168,6 +168,9 @@ def main():
     args = parser.parse_args()
     input_bytes = args.input.read_bytes()
     data = json.loads(input_bytes)
+    weights = {sum(s) for rows in data.values() for s in rows}
+    if weights != {7 * args.delta}:
+        raise ValueError(f"Input point weights {weights} do not match deficiency {args.delta}.")
     result = {
         'delta': args.delta,
         'codim2_eager': args.codim, 'codim2_lazy': args.lazy_codim,

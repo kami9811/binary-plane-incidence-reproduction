@@ -9,7 +9,7 @@ import tempfile
 
 
 SOURCE = Path(__file__).resolve().parent
-EXPECTED = {"relaxed": (23540, 43909, 18), "fiber": (525, 145, 18), "strong": (147, 28, 0)}
+EXPECTED_PREFIXES = {"relaxed": (23540, 43909), "fiber": (525, 145), "strong": (147, 28)}
 FILES = (
     "leave_batch.cpp", "leave_children_gauge.cpp", "weighted_saturation.inc",
     "leave_frontier.py", "leave_compact.py", "first_lift.py", "check_last_weighted.cpp",
@@ -60,8 +60,12 @@ def main():
         len(json.loads((target / "rank7.json").read_text())),
         len((target / "rank8.txt").read_text().splitlines()),
     )
-    if observed != EXPECTED[args.variant]:
-        raise RuntimeError(f"unexpected rank-six, rank-seven, and rank-eight counts {observed}")
+    if observed[:2] != EXPECTED_PREFIXES[args.variant] or (args.variant == "strong" and observed[2]):
+        raise RuntimeError(f"unexpected prefix counts or strong terminal rows: {observed}")
+    print("rank-six classes, rank-seven classes, and coordinate lifts:", observed, flush=True)
+    if args.variant != "strong":
+        run(sys.executable, SOURCE.parent / "audit/rank8/terminal_domains.py", "weighted",
+            SOURCE / "rank8-three-certificate.txt", target / "rank8.txt")
     extra = ["--codim"] if args.codim else []
     run(sys.executable, "terminal.py", "rank8.txt", "terminal.jsonl",
         "--workers", str(args.workers), *extra)

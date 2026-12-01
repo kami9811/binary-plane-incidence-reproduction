@@ -57,6 +57,8 @@ def main():
         run("./check_last", stdin=source, stdout=dest)
     if not rank8.stat().st_size:
         raise RuntimeError("expected nonempty rank-eight audit input")
+    run(sys.executable, HERE.parent / "audit/rank8/terminal_domains.py", "simple",
+        HERE / "weak-rank8-six.txt", rank8)
     run(sys.executable, "check_lines_linear.py", rank8.name)
     if args.cp_sat:
         run(sys.executable, "check_lines.py", rank8.name, "--workers", str(args.workers))
